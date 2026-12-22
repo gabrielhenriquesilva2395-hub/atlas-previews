@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stúdio Canquerini · Pilates Clínico | Nova Petrópolis, SBC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --sand:#FBF9F5; --card:#FFFFFF; --teal:#184E59; --mint:#25D366; --accent:#D97742; --ink:#1F292B; --muted:#5B676A; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--sand); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; }
+    .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
+    header { padding:20px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(24,78,89,.12); }
+    .brand { font-family:'Fraunces',serif; font-size:23px; font-weight:600; color:var(--teal); }
+    .btn-top { background:var(--teal); color:#fff; text-decoration:none; font-size:13px; font-weight:600; padding:9px 15px; border-radius:999px; }
+    .hero { padding:46px 0 38px; display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; }
+    @media (max-width:820px){ .hero{ grid-template-columns:1fr; } }
+    .pill { display:inline-block; background:rgba(24,78,89,.1); color:var(--teal); font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-family:'Fraunces',serif; font-size:clamp(34px,5vw,52px); line-height:1.06; margin-bottom:14px; color:var(--teal); }
+    .hero p { color:var(--muted); font-size:16px; margin-bottom:18px; }
+    .loc { font-size:13px; font-weight:600; color:var(--accent); }
+    .card { background:var(--card); border:1px solid rgba(24,78,89,.14); border-radius:18px; padding:24px; box-shadow:0 18px 40px rgba(24,78,89,.07); }
+    .card h2 { font-family:'Fraunces',serif; font-size:24px; color:var(--teal); margin-bottom:6px; }
+    .card p { font-size:13px; color:var(--muted); margin-bottom:14px; }
+    .chips { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+    .chip { background:var(--sand); border:1px solid rgba(24,78,89,.2); border-radius:10px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink); }
+    .chip.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .cta { display:block; width:100%; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px; border-radius:12px; font-size:15px; }
+    .grid-3 { padding:30px 0 50px; border-top:1px solid rgba(24,78,89,.12); display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .feat { background:#F2EDE4; padding:18px; border-radius:14px; }
+    .feat strong { display:block; margin-bottom:6px; color:var(--teal); }
+    .feat p { font-size:13.5px; color:var(--muted); }
+    footer { background:var(--teal); color:#E6EFF1; padding:24px 0; font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Stúdio Canquerini · Pilates Clínico</div>
+      <a class="btn-top" href="https://wa.me/5511958353890" target="_blank">(11) 95835-3890</a>
+    </header>
+    <section class="hero">
+      <div>
+        <span class="pill">Nova Petrópolis · São Bernardo do Campo</span>
+        <h1>Reabilitação, força e mobilidade com atenção clínica em cada sessão.</h1>
+        <p>Pilates clínico individualizado em Nova Petrópolis para alívio de dores na coluna, fortalecimento e retorno seguro ao movimento.</p>
+        <div class="loc">Rua Benedito Luiz Rodrigues, 1288 · Nova Petrópolis, SBC - SP</div>
+      </div>
+      <div class="card">
+        <h2>Agende sua Avaliação</h2>
+        <p>Selecione seu foco para consultar horários de Janeiro no WhatsApp:</p>
+        <div class="chips" id="opts">
+          <button class="chip active" data-v="Pilates Clínico / Reabilitação">Reabilitação</button>
+          <button class="chip" data-v="Alívio de Dores na Coluna">Dores na Coluna</button>
+          <button class="chip" data-v="Ganho de Força e Mobilidade">Força &amp; Mobilidade</button>
+          <button class="chip" data-v="Aula Experimental">Aula Experimental</button>
+        </div>
+        <a id="wa" class="cta" href="#" target="_blank">Falar no WhatsApp Agora</a>
+      </div>
+    </section>
+    <section class="grid-3">
+      <div class="feat"><strong>Foco Clínico Real</strong><p>Protocolos adaptados para hérnia, lombalgia, pós-operatório e melhora postural.</p></div>
+      <div class="feat"><strong>Força e Mobilidade</strong><p>Evolução progressiva respeitando o ritmo e a biomecânica do seu corpo.</p></div>
+      <div class="feat"><strong>Localização Central em SBC</strong><p>Atendimento em Nova Petrópolis com agendamento ágil direto pelo WhatsApp.</p></div>
+    </section>
+  </div>
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+      <div>Stúdio Canquerini · Rua Benedito Luiz Rodrigues, 1288 · SBC - SP</div>
+      <div>Protótipo demonstrativo · Atlas Technologies (Gabriel Henrique)</div>
+    </div>
+  </footer>
+  <script>
+    let v = "Pilates Clínico / Reabilitação";
+    function upd(){ document.getElementById("wa").href = "https://wa.me/5511958353890?text=" + encodeURIComponent("Olá! Gostaria de agendar uma avaliação no Stúdio Canquerini para Janeiro.\n• Foco: " + v); }
+    document.getElementById("opts").addEventListener("click",(e)=>{
+      const b = e.target.closest(".chip"); if(!b) return;
+      document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); v=b.dataset.v; upd();
+    });
+    upd();
+  </script>
+</body>
+</html>
