@@ -5,84 +5,96 @@
   <title>Auto Detail · Estética Automotiva | Assunção, São Bernardo do Campo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#EEF1F6; --white:#FFFFFF; --ink:#111827; --muted:#525D70; --blue:#2563EB; --mint:#16A34A; --border:#D5DCE6; }
+    :root { --bg:#F2F4F8; --white:#FFFFFF; --ink:#0F172A; --muted:#475569; --blue:#2563EB; --mint:#16A34A; --line:#DCE2EC; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.5; }
-    .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 48px; }
+    body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 22px 54px; }
 
-    /* Light Technical Bento Grid Layout (Completely different from dark Gasoline!) */
+    /* Clean Architectural Top Bar */
+    .topbar { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .brand { font-family:'Space Grotesk',sans-serif; font-size:21px; font-weight:700; }
+    .brand span { color:var(--blue); }
+    .wa-pill { background:var(--mint); color:#fff; text-decoration:none; font-size:13px; font-weight:700; padding:9px 16px; border-radius:999px; }
+
+    /* Editorial Bento Layout with Real Macro Hydrophobic Photo */
     .bento { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
-    .tile { background:var(--white); border:1px solid var(--border); border-radius:20px; padding:26px; }
-    .t-head { grid-column:span 12; display:flex; justify-content:space-between; align-items:center; padding:16px 24px; }
-    .brand { font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; }
-    .brand b { color:var(--blue); }
-    .t-hero { grid-column:span 7; background:var(--ink); color:#fff; display:flex; flex-direction:column; justify-content:space-between; min-height:290px; }
-    .t-hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(30px,4vw,46px); line-height:1.04; margin-bottom:14px; }
-    .t-hero p { color:#CBD5E1; font-size:15px; max-width:44ch; }
-    .t-loc { font-size:12.5px; color:#93C5FD; font-weight:600; margin-top:18px; }
+    .photo-tile { grid-column:span 7; position:relative; border-radius:22px; overflow:hidden; min-height:400px; background:#0F172A; display:flex; align-items:flex-end; }
+    .photo-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .photo-scrim { position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,23,42,.1) 0%, rgba(15,23,42,.86) 100%); }
+    .photo-copy { position:relative; z-index:2; padding:32px; color:#fff; }
+    .photo-copy small { display:inline-block; background:rgba(37,99,235,.85); padding:5px 11px; border-radius:6px; font-size:11.5px; font-weight:600; margin-bottom:12px; }
+    .photo-copy h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,3.8vw,44px); line-height:1.05; margin-bottom:10px; }
+    .photo-copy p { color:#E2E8F0; font-size:14.5px; max-width:46ch; }
 
-    .t-diag { grid-column:span 5; display:flex; flex-direction:column; gap:12px; }
-    .t-diag h2 { font-family:'Space Grotesk',sans-serif; font-size:21px; }
-    .t-diag p { font-size:13px; color:var(--muted); }
+    .diag-tile { grid-column:span 5; background:var(--white); border:1px solid var(--line); border-radius:22px; padding:26px; display:flex; flex-direction:column; gap:12px; }
+    .diag-tile h2 { font-family:'Space Grotesk',sans-serif; font-size:22px; }
+    .diag-tile p { font-size:13.5px; color:var(--muted); }
     .checks { display:grid; gap:8px; }
-    .chk { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:13.5px; font-weight:500; cursor:pointer; background:#F8FAFC; }
+    .chk { padding:11px 13px; border:1px solid var(--line); border-radius:11px; font-size:13.5px; font-weight:500; cursor:pointer; background:#F8FAFC; }
     .chk.on { border-color:var(--blue); background:#EFF6FF; color:var(--blue); font-weight:600; }
-    .cta { display:block; text-align:center; background:var(--mint); color:#fff; text-decoration:none; font-weight:700; padding:13px; border-radius:12px; font-size:14.5px; margin-top:auto; }
+    .cta { display:block; text-align:center; background:var(--mint); color:#fff; text-decoration:none; font-weight:700; padding:14px; border-radius:12px; font-size:14.5px; margin-top:auto; }
 
-    .t-layer { grid-column:span 4; }
-    .t-layer small { color:var(--blue); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
-    .t-layer h3 { font-family:'Space Grotesk',sans-serif; font-size:19px; margin:6px 0; }
-    .t-layer p { font-size:13.5px; color:var(--muted); }
+    .spec-tile { grid-column:span 4; background:var(--white); border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .spec-tile small { color:var(--blue); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .spec-tile h3 { font-family:'Space Grotesk',sans-serif; font-size:19px; margin:6px 0; }
+    .spec-tile p { font-size:13.5px; color:var(--muted); }
 
-    @media (max-width:860px){
-      .t-hero,.t-diag,.t-layer{ grid-column:span 12; }
-    }
-    footer { margin-top:20px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .loc-tile { grid-column:span 12; background:var(--ink); color:#fff; border-radius:18px; padding:22px 26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .loc-tile span { color:#94A3B8; font-size:13.5px; }
+    @media (max-width:880px){ .photo-tile,.diag-tile,.spec-tile{ grid-column:span 12; } .photo-tile{ min-height:320px; } }
+    footer { margin-top:18px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Auto<span>Detail</span> · Assunção SBC</div>
+      <a class="wa-pill" href="https://wa.me/5511978550155" target="_blank">WhatsApp (11) 97855-0155</a>
+    </header>
+
     <div class="bento">
-      <div class="tile t-head">
-        <div class="brand">Auto<b>Detail</b> · Assunção SBC</div>
-        <a style="color:#16A34A;font-weight:700;text-decoration:none;font-size:13.5px" href="https://wa.me/5511978550155" target="_blank">WhatsApp (11) 97855-0155</a>
-      </div>
-
-      <div class="tile t-hero">
-        <div>
-          <h1>Estética automotiva técnica na Av. Robert Kennedy.</h1>
-          <p>Marque ao lado o que está incomodando no seu carro hoje — montamos seu checklist pronto direto no WhatsApp da oficina.</p>
+      <div class="photo-tile">
+        <img src="../assets/auto_detail_sbc.jpg" alt="Gotículas repelidas em pintura automotiva azul vitrificada">
+        <div class="photo-scrim"></div>
+        <div class="photo-copy">
+          <small>Av. Robert Kennedy, 3297 · Assunção, SBC</small>
+          <h1>Proteção cerâmica e brilho técnico para o seu carro durar anos.</h1>
+          <p>Marque no checklist ao lado o que o seu veículo precisa hoje e receba orientação direta da equipe técnica.</p>
         </div>
-        <div class="t-loc">Av. Robert Kennedy, 3297 · Bairro Assunção, São Bernardo do Campo - SP</div>
       </div>
 
-      <div class="tile t-diag">
-        <h2>Checklist Rápido do Seu Carro</h2>
-        <p>Marque 1 ou mais itens para enviar o diagnóstico:</p>
+      <div class="diag-tile">
+        <h2>Diagnóstico em 15 Segundos</h2>
+        <p>Selecione um ou mais pontos que deseja resolver no carro:</p>
         <div class="checks" id="checks">
-          <div class="chk on" data-v="Pintura com micro-riscos / sem brilho">✓ Pintura opaca ou com micro-riscos</div>
-          <div class="chk" data-v="Proteção cerâmica / vitrificação">○ Quero proteger com vitrificação</div>
-          <div class="chk" data-v="Higienização interna de bancos e teto">○ Higienização interna / odores</div>
-          <div class="chk" data-v="Preparação para revenda">○ Preparar carro para venda rápida</div>
+          <div class="chk on" data-v="Pintura opaca ou com micro-riscos">✓ Pintura opaca ou com micro-riscos</div>
+          <div class="chk" data-v="Proteção cerâmica / vitrificação">○ Proteção cerâmica (hidrofobia)</div>
+          <div class="chk" data-v="Higienização interna de bancos e teto">○ Higienização interna / remoção de odores</div>
+          <div class="chk" data-v="Preparação completa para revenda">○ Preparar veículo para revenda</div>
         </div>
-        <a id="wa" class="cta" href="#" target="_blank">Enviar Checklist no WhatsApp</a>
+        <a id="wa" class="cta" href="#" target="_blank">Enviar Diagnóstico no WhatsApp</a>
       </div>
 
-      <div class="tile t-layer"><small>Nível 01 · Correção</small><h3>Polimento Técnico</h3><p>Nivelamento seguro de verniz eliminando marcas de lavagem e oxidação.</p></div>
-      <div class="tile t-layer"><small>Nível 02 · Blindagem</small><h3>Vitrificação Cerâmica</h3><p>Proteção hidrofóbica contra sol, seiva de árvore e sujeira de estrada.</p></div>
-      <div class="tile t-layer"><small>Nível 03 · Cabine</small><h3>Detalhamento Interno</h3><p>Extração profunda, hidratação de couro e proteção de plásticos internos.</p></div>
+      <div class="spec-tile"><small>Camada 01 · Nivelamento</small><h3>Polimento Corretivo</h3><p>Remoção precisa de marcas de lava-rápido, manchas d'água e oxidação preservando o verniz original.</p></div>
+      <div class="spec-tile"><small>Camada 02 · Blindagem</small><h3>Vitrificação Hidrofóbica</h3><p>Barreira química contra sol forte, seiva, dejetos e sujeira pesada com lavagens muito mais fáceis.</p></div>
+      <div class="spec-tile"><small>Camada 03 · Interior</small><h3>Detalhamento de Cabine</h3><p>Extração profunda de estofados, limpeza técnica de painel e hidratação de couro sem aspecto engordurado.</p></div>
+
+      <div class="loc-tile">
+        <div><strong>Auto Detail · São Bernardo do Campo</strong><br><span>Av. Robert Kennedy, 3297 · Bairro Assunção · Atendimento direto pelo (11) 97855-0155</span></div>
+        <a class="wa-pill" href="https://wa.me/5511978550155" target="_blank">Agendar Avaliação Presencial</a>
+      </div>
     </div>
 
     <footer>
       <div>Auto Detail · Av. Robert Kennedy, 3297 · São Bernardo do Campo - SP</div>
-      <div>Prévia interativa · Atlas Technologies (Gabriel Henrique)</div>
+      <div>Prévia exclusiva · Atlas Technologies (Gabriel Henrique)</div>
     </footer>
   </div>
 
   <script>
-    const sel = new Set(["Pintura com micro-riscos / sem brilho"]);
+    const sel = new Set(["Pintura opaca ou com micro-riscos"]);
     function upd() {
       const list = Array.from(sel).join(", ") || "Avaliação Geral";
       document.getElementById("wa").href = "https://wa.me/5511978550155?text=" + encodeURIComponent("Olá Auto Detail! Fiz meu checklist na página:\n• Necessidades: " + list);

@@ -5,48 +5,59 @@
   <title>Stúdio Canquerini · Pilates Clínico | Nova Petrópolis, SBC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --teal:#0F3D3E; --mint:#CCFBF1; --paper:#FFFFFF; --bg:#F0F4F4; --ink:#132A2B; --muted:#4E6566; --accent:#0D9488; }
+    :root { --teal:#0F3D3E; --teal-soft:#F0FDFA; --paper:#FFFFFF; --bg:#F4F6F6; --ink:#132A2B; --muted:#4E6566; --accent:#0D9488; --line:#D7E1E1; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; }
+    body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.58; }
 
-    /* Asymmetric Split-Screen Clinical Layout */
-    .split { display:grid; grid-template-columns:420px 1fr; min-height:100vh; }
-    @media (max-width:900px){ .split{ grid-template-columns:1fr; } }
+    .split { display:grid; grid-template-columns:440px 1fr; min-height:100vh; }
+    @media (max-width:940px){ .split{ grid-template-columns:1fr; } }
 
-    .left-rail { background:var(--teal); color:#fff; padding:38px 30px; display:flex; flex-direction:column; justify-content:space-between; }
-    .brand { font-family:'Fraunces',serif; font-size:25px; margin-bottom:28px; }
-    .left-rail h1 { font-family:'Fraunces',serif; font-size:38px; line-height:1.08; margin-bottom:14px; }
-    .left-rail p { color:#B2D8D8; font-size:15px; line-height:1.6; }
-    .addr { margin-top:26px; padding-top:18px; border-top:1px solid rgba(255,255,255,.15); font-size:13px; color:var(--mint); }
+    .left-rail { background:var(--teal); color:#fff; padding:34px 30px; display:flex; flex-direction:column; gap:24px; }
+    .brand { font-family:'Fraunces',serif; font-size:24px; }
+    .photo-box { border-radius:16px; overflow:hidden; aspect-ratio:4/3; border:1px solid rgba(255,255,255,.16); }
+    .photo-box img { width:100%; height:100%; object-fit:cover; display:block; }
+    .left-rail h1 { font-family:'Fraunces',serif; font-size:34px; line-height:1.08; }
+    .left-rail p { color:#C5E2E2; font-size:14.5px; }
+    .addr { margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,.16); font-size:13px; color:#CCFBF1; }
 
-    .right-pane { padding:42px 36px; max-width:740px; }
-    .right-pane h2 { font-family:'Fraunces',serif; font-size:26px; color:var(--teal); margin-bottom:8px; }
-    .hint { color:var(--muted); font-size:14px; margin-bottom:22px; }
+    .right-pane { padding:42px 40px; max-width:780px; }
+    @media (max-width:600px){ .right-pane{ padding:28px 20px; } }
+    .right-pane h2 { font-family:'Fraunces',serif; font-size:28px; color:var(--teal); margin-bottom:6px; }
+    .hint { color:var(--muted); font-size:14.5px; margin-bottom:22px; }
 
-    .regions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
-    @media (max-width:560px){ .regions{ grid-template-columns:1fr; } }
-    .reg { background:var(--paper); border:1px solid #CBD5E1; border-radius:14px; padding:16px; cursor:pointer; text-align:left; }
+    .regions { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+    @media (max-width:580px){ .regions{ grid-template-columns:1fr; } }
+    .reg { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; cursor:pointer; text-align:left; }
     .reg strong { display:block; font-size:15px; color:var(--teal); margin-bottom:4px; }
     .reg span { font-size:12.5px; color:var(--muted); }
-    .reg.active { border-color:var(--accent); background:#F0FDFA; box-shadow:0 0 0 2px rgba(13,148,136,.25); }
+    .reg.active { border-color:var(--accent); background:var(--teal-soft); box-shadow:0 0 0 2px rgba(13,148,136,.22); }
 
-    .protocol-box { background:var(--paper); border-left:4px solid var(--accent); padding:18px 20px; border-radius:0 12px 12px 0; margin-bottom:22px; }
+    .protocol-box { background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accent); padding:18px 20px; border-radius:0 14px 14px 0; margin-bottom:22px; }
     .protocol-box small { color:var(--accent); font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:.06em; }
-    .protocol-box p { font-size:14px; color:var(--ink); margin-top:6px; }
+    .protocol-box p { font-size:14.5px; color:var(--ink); margin-top:6px; }
 
-    .btn-wa { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:15px 24px; border-radius:12px; font-size:15px; }
+    .btn-wa { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:15px 26px; border-radius:12px; font-size:15px; margin-bottom:36px; }
+
+    .journey { border-top:1px solid var(--line); padding-top:28px; }
+    .journey h3 { font-family:'Fraunces',serif; font-size:21px; color:var(--teal); margin-bottom:14px; }
+    .j-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    @media (max-width:680px){ .j-grid{ grid-template-columns:1fr; } }
+    .j-step { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .j-step b { display:block; font-size:13.5px; color:var(--teal); margin-bottom:4px; }
+    .j-step span { font-size:12.5px; color:var(--muted); }
   </style>
 </head>
 <body>
   <div class="split">
     <aside class="left-rail">
-      <div>
-        <div class="brand">Stúdio Canquerini</div>
-        <h1>Pilates Clínico guiado pela sua real necessidade.</h1>
-        <p>Em Nova Petrópolis (SBC), cada sessão parte de uma avaliação clínica para devolver mobilidade, estabilidade e força sem sobrecarregar suas articulações.</p>
+      <div class="brand">Stúdio Canquerini · Pilates Clínico</div>
+      <div class="photo-box">
+        <img src="../assets/canquerini_clinico.jpg" alt="Atendimento clínico de Pilates guiado por fisioterapeuta">
       </div>
+      <h1>Reabilitação, força e mobilidade com critério clínico.</h1>
+      <p>Em Nova Petrópolis (SBC), cada sessão parte da leitura individual do seu quadro para evoluir sem dor e sem sobrecarga.</p>
       <div class="addr">
         <strong>Rua Benedito Luiz Rodrigues, 1288</strong><br>
         Nova Petrópolis · São Bernardo do Campo - SP<br>
@@ -56,7 +67,7 @@
 
     <main class="right-pane">
       <h2>Triagem Clínica Interativa</h2>
-      <p class="hint">Clique na região ou objetivo principal para ver nossa abordagem e agendar sua avaliação:</p>
+      <p class="hint">Selecione a região ou objetivo principal para visualizar a conduta do estúdio e agendar sua avaliação:</p>
 
       <div class="regions" id="regs">
         <button class="reg active" data-k="lombar"><strong>Coluna Lombar &amp; Hérnia</strong><span>Alívio de dor, descompressão e core</span></button>
@@ -71,6 +82,15 @@
       </div>
 
       <a id="wa" class="btn-wa" href="#" target="_blank">Agendar Avaliação para Este Foco (WhatsApp)</a>
+
+      <section class="journey">
+        <h3>Como funciona o atendimento inicial</h3>
+        <div class="j-grid">
+          <div class="j-step"><b>1. Escuta &amp; Histórico</b><span>Entendemos exames, dores atuais e rotina de trabalho.</span></div>
+          <div class="j-step"><b>2. Testes Funcionais</b><span>Avaliação de amplitude, postura e controle motor nos aparelhos.</span></div>
+          <div class="j-step"><b>3. Série Individualizada</b><span>Progressão assistida respeitando limites e metas reais.</span></div>
+        </div>
+      </section>
     </main>
   </div>
 
