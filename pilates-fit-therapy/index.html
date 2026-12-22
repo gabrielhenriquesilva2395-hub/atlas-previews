@@ -2,80 +2,113 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Studio Pilates Fit &amp; Therapy · Santa Paula, São Caetano do Sul</title>
+  <title>Pilates Fit &amp; Therapy · Santa Paula, São Caetano do Sul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#F5F7F6; --card:#FFFFFF; --forest:#1D3B36; --lime:#0D9488; --ink:#172422; --muted:#566663; }
+    :root { --bg:#FFFFFF; --forest:#14281D; --coral:#FF5A36; --soft:#F4F7F5; --muted:#56665C; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; }
-    .wrap { max-width:1020px; margin:0 auto; padding:0 20px; }
-    header { padding:20px 0; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(29,59,54,.12); }
-    .brand { font-family:'DM Serif Display',serif; font-size:23px; color:var(--forest); }
-    .btn-top { background:var(--lime); color:#fff; text-decoration:none; font-size:13px; font-weight:600; padding:9px 15px; border-radius:999px; }
-    .hero { padding:46px 0 38px; display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; }
-    @media (max-width:820px){ .hero{ grid-template-columns:1fr; } }
-    h1 { font-family:'DM Serif Display',serif; font-size:clamp(34px,5vw,52px); line-height:1.06; margin-bottom:14px; color:var(--forest); }
-    .hero p { color:var(--muted); font-size:16px; margin-bottom:18px; }
-    .loc { font-size:13px; font-weight:600; color:var(--lime); }
-    .card { background:var(--card); border:1px solid rgba(29,59,54,.12); border-radius:18px; padding:24px; box-shadow:0 18px 36px rgba(29,59,54,.07); }
-    .card h2 { font-family:'DM Serif Display',serif; font-size:24px; color:var(--forest); margin-bottom:6px; }
-    .card p { font-size:13px; color:var(--muted); margin-bottom:14px; }
-    .chips { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
-    .chip { background:var(--bg); border:1px solid rgba(29,59,54,.18); border-radius:10px; padding:10px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink); }
-    .chip.active { background:var(--forest); color:#fff; border-color:var(--forest); }
-    .cta { display:block; width:100%; text-align:center; background:var(--lime); color:#fff; text-decoration:none; font-weight:700; padding:14px; border-radius:12px; font-size:15px; }
-    .grid-3 { padding:30px 0 50px; border-top:1px solid rgba(29,59,54,.12); display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-    .feat { background:#E7EFED; padding:18px; border-radius:14px; }
-    .feat strong { display:block; margin-bottom:6px; color:var(--forest); }
-    .feat p { font-size:13.5px; color:var(--muted); }
-    footer { background:var(--forest); color:#E6EFED; padding:24px 0; font-size:12.5px; }
+    body { background:var(--bg); color:var(--forest); font-family:'Inter',sans-serif; line-height:1.5; }
+    .wrap { max-width:960px; margin:0 auto; padding:24px 20px 56px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:2px solid var(--forest); }
+    .brand { font-family:'Outfit',sans-serif; font-size:22px; font-weight:800; }
+    .brand span { color:var(--coral); }
+
+    /* High-Energy 30-Day January Planner Layout */
+    .top-banner { padding:40px 0 28px; }
+    .top-banner h1 { font-family:'Outfit',sans-serif; font-size:clamp(36px,6vw,60px); line-height:.98; letter-spacing:-.02em; margin-bottom:14px; }
+    .top-banner p { color:var(--muted); font-size:16px; max-width:54ch; }
+
+    .planner { background:var(--soft); border-radius:22px; padding:28px; margin:12px 0 32px; border:1px solid #DCE5DF; }
+    .planner-row { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:22px; }
+    @media (max-width:680px){ .planner-row{ grid-template-columns:1fr; } }
+    .lbl { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--coral); margin-bottom:10px; display:block; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill { background:#fff; border:1.5px solid #C8D6CD; padding:10px 14px; border-radius:999px; font-weight:600; font-size:13.5px; cursor:pointer; color:var(--forest); }
+    .pill.active { background:var(--forest); border-color:var(--forest); color:#fff; }
+
+    .result-bar { background:var(--forest); color:#fff; border-radius:16px; padding:22px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .result-bar strong { font-family:'Outfit',sans-serif; font-size:22px; display:block; }
+    .result-bar small { color:#B9D1C3; font-size:13px; }
+    .go { background:var(--coral); color:#fff; text-decoration:none; font-weight:700; padding:14px 22px; border-radius:12px; font-size:14.5px; }
+
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    @media (max-width:680px){ .timeline{ grid-template-columns:1fr; } }
+    .step { border-top:3px solid var(--coral); padding-top:14px; }
+    .step b { font-family:'Outfit',sans-serif; font-size:17px; display:block; margin-bottom:4px; }
+    .step p { font-size:13.5px; color:var(--muted); }
+    footer { margin-top:36px; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">Pilates Fit &amp; Therapy</div>
-      <a class="btn-top" href="https://wa.me/5511991267841" target="_blank">(11) 99126-7841</a>
+      <div class="brand">Fit<span>&amp;</span>Therapy · Santa Paula</div>
+      <a style="color:var(--forest);font-weight:700;text-decoration:none;font-size:13.5px" href="https://wa.me/5511991267841" target="_blank">(11) 99126-7841</a>
     </header>
-    <section class="hero">
-      <div>
-        <h1>Pilates, circuitos funcionais e yoga conduzidos por fisioterapeutas em São Caetano.</h1>
-        <p>Comece 2027 cuidando da sua coluna, flexibilidade e condicionamento no bairro Santa Paula com acompanhamento técnico de ponta.</p>
-        <div class="loc">Rua São Paulo, 2042 · Santa Paula, São Caetano do Sul - SP</div>
-      </div>
-      <div class="card">
-        <h2>Reserve sua Experimental</h2>
-        <p>Escolha sua modalidade preferida para ver horários de Janeiro:</p>
-        <div class="chips" id="opts">
-          <button class="chip active" data-v="Pilates Personalizado">Pilates</button>
-          <button class="chip" data-v="Circuito Funcional">Funcional</button>
-          <button class="chip" data-v="Yoga">Yoga</button>
-          <button class="chip" data-v="Fisioterapia / Terapia">Therapy</button>
+
+    <section class="top-banner">
+      <h1>Monte sua rotina de Janeiro com fisioterapeutas e educadores físicos.</h1>
+      <p>Combine Pilates, Circuitos Funcionais e Yoga na Rua São Paulo, 2042 em São Caetano do Sul.</p>
+    </section>
+
+    <section class="planner">
+      <div class="planner-row">
+        <div>
+          <span class="lbl">1. Frequência desejada</span>
+          <div class="pills" id="freq">
+            <button class="pill active" data-v="2x por semana">2x / semana</button>
+            <button class="pill" data-v="3x por semana">3x / semana</button>
+            <button class="pill" data-v="Combo Ilimitado">Combo Semanal</button>
+          </div>
         </div>
-        <a id="wa" class="cta" href="#" target="_blank">Consultar Vagas no WhatsApp</a>
+        <div>
+          <span class="lbl">2. Mix de modalidades</span>
+          <div class="pills" id="mix">
+            <button class="pill active" data-v="Pilates + Funcional">Pilates + Funcional</button>
+            <button class="pill" data-v="Pilates + Yoga">Pilates + Yoga</button>
+            <button class="pill" data-v="Fisioterapia / Terapia">Therapy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <div>
+          <strong id="summary">Plano sugerido: 2x por semana · Pilates + Funcional</strong>
+          <small>Rua São Paulo, 2042 · Santa Paula, São Caetano do Sul · Aula experimental disponível</small>
+        </div>
+        <a id="wa" class="go" href="#" target="_blank">Consultar Vagas no WhatsApp →</a>
       </div>
     </section>
-    <section class="grid-3">
-      <div class="feat"><strong>Fisioterapeutas &amp; Educadores</strong><p>Time multidisciplinar para treinar com segurança, postura e prevenção de lesões.</p></div>
-      <div class="feat"><strong>Treino Completo</strong><p>Combine Pilates nos aparelhos, circuitos funcionais e prática de yoga.</p></div>
-      <div class="feat"><strong>Bairro Santa Paula</strong><p>Fácil acesso na Rua São Paulo, 2042 com atendimento rápido via WhatsApp.</p></div>
+
+    <section class="timeline">
+      <div class="step"><b>Semana 1 · Avaliação</b><p>Alinhamento corporal e escolha do mix ideal para o seu nível atual.</p></div>
+      <div class="step"><b>Semana 2–3 · Ritmo</b><p>Ganho rápido de estabilidade, força de core e disposição diária.</p></div>
+      <div class="step"><b>Dia 30 · Consistência</b><p>Menos rigidez muscular e rotina sustentável conduzida por especialistas.</p></div>
     </section>
-  </div>
-  <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+
+    <footer>
       <div>Studio Pilates Fit &amp; Therapy · Rua São Paulo, 2042 · São Caetano do Sul - SP</div>
-      <div>Protótipo demonstrativo · Atlas Technologies (Gabriel Henrique)</div>
-    </div>
-  </footer>
+      <div>Prévia exclusiva · Atlas Technologies (Gabriel Henrique)</div>
+    </footer>
+  </div>
+
   <script>
-    let v = "Pilates Personalizado";
-    function upd(){ document.getElementById("wa").href = "https://wa.me/5511991267841?text=" + encodeURIComponent("Olá equipe da Fit & Therapy! Gostaria de saber horários para Janeiro.\n• Modalidade: " + v); }
-    document.getElementById("opts").addEventListener("click",(e)=>{
-      const b = e.target.closest(".chip"); if(!b) return;
-      document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
-      b.classList.add("active"); v=b.dataset.v; upd();
+    let f = "2x por semana", m = "Pilates + Funcional";
+    function upd() {
+      document.getElementById("summary").textContent = `Plano sugerido: ${f} · ${m}`;
+      document.getElementById("wa").href = "https://wa.me/5511991267841?text=" + encodeURIComponent(`Olá Fit & Therapy! Montei minha rotina de Janeiro na página:\n• Frequência: ${f}\n• Mix: ${m}\nQuais horários vocês têm disponíveis?`);
+    }
+    document.getElementById("freq").addEventListener("click", (e) => {
+      const b = e.target.closest(".pill"); if (!b) return;
+      document.querySelectorAll("#freq .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); f = b.dataset.v; upd();
+    });
+    document.getElementById("mix").addEventListener("click", (e) => {
+      const b = e.target.closest(".pill"); if (!b) return;
+      document.querySelectorAll("#mix .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); m = b.dataset.v; upd();
     });
     upd();
   </script>

@@ -1,238 +1,134 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Personal Pilates Estúdio · Parque Marajoara, Santo André</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --linen: #F7F4EE;
-      --stone: #EAE3D6;
-      --sage: #2E4A3E;
-      --sage-soft: #E1EAE5;
-      --clay: #B4654A;
-      --charcoal: #1E2421;
-      --muted: #5A635E;
-      --white: #FFFFFF;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--linen);
-      color: var(--charcoal);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
-    header {
-      padding: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(46,74,62,.12);
-    }
-    .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--sage);
-      letter-spacing: -0.01em;
-    }
-    .brand span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; color: var(--muted); font-weight: 500; }
-    .btn-top {
-      background: var(--sage);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 999px;
-    }
-    .hero {
-      padding: 52px 0 44px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 32px 0; } }
-    .pill {
-      display: inline-block;
-      background: var(--sage-soft);
-      color: var(--sage);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 5.5vw, 58px);
-      line-height: 1.04;
-      color: var(--charcoal);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    .hero p { font-size: 16px; color: var(--muted); max-width: 52ch; margin-bottom: 24px; }
-    .loc { font-size: 13.5px; color: var(--sage); font-weight: 600; }
+    :root { --bg:#F5EFE6; --paper:#FCF9F4; --olive:#2C4236; --clay:#B85D43; --ink:#1E2420; --muted:#5D645F; --line:rgba(44,66,54,.16); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',sans-serif; line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 22px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .topbar b { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--olive); font-weight:600; }
+    .topbar a { color:var(--olive); text-decoration:none; font-weight:600; border-bottom:1px solid var(--olive); padding-bottom:2px; }
 
-    /* Interactive Booking Card */
-    .booking-card {
-      background: var(--white);
-      border: 1px solid rgba(46,74,62,.14);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 20px 45px rgba(30,36,33,.06);
-    }
-    .booking-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      margin-bottom: 6px;
-      color: var(--sage);
-    }
-    .booking-card p.hint { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .label { font-size: 12px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; display: block; }
-    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .chip {
-      border: 1px solid rgba(46,74,62,.2);
-      background: var(--linen);
-      color: var(--charcoal);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: .15s;
-    }
-    .chip.active {
-      background: var(--sage);
-      color: var(--white);
-      border-color: var(--sage);
-    }
-    .cta-wa {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--clay);
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin-top: 6px;
-    }
-    .sub-cta { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    /* Centered Editorial Hero */
+    .hero { text-align:center; padding:56px 0 40px; border-bottom:1px solid var(--line); }
+    .kicker { font-size:12px; color:var(--clay); font-weight:600; letter-spacing:.08em; margin-bottom:14px; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,6.5vw,68px); line-height:.98; font-weight:500; color:var(--olive); max-width:16ch; margin:0 auto 20px; }
+    .hero h1 em { font-style:italic; color:var(--clay); }
+    .hero p { max-width:54ch; margin:0 auto; color:var(--muted); font-size:16px; }
 
-    .pillars { padding: 36px 0 56px; border-top: 1px solid rgba(46,74,62,.12); }
-    .pillars h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin-bottom: 20px; color: var(--sage); }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .feat { background: var(--stone); padding: 22px; border-radius: 16px; }
-    .feat strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--charcoal); }
-    .feat p { font-size: 14px; color: var(--muted); }
+    /* Interactive Schedule Matrix (No side card!) */
+    .scheduler { padding:44px 0; display:grid; grid-template-columns:1fr 1.2fr; gap:36px; align-items:start; border-bottom:1px solid var(--line); }
+    @media (max-width:780px){ .scheduler{ grid-template-columns:1fr; gap:24px; } }
+    .art-panel { background:var(--paper); border:1px solid var(--line); border-radius:200px 200px 18px 18px; padding:34px 26px 26px; text-align:center; }
+    .art-panel svg { width:120px; height:120px; margin-bottom:16px; }
+    .art-panel blockquote { font-family:'Cormorant Garamond',serif; font-size:24px; line-height:1.25; color:var(--olive); font-style:italic; margin-bottom:12px; }
+    .art-panel span { font-size:12.5px; color:var(--muted); display:block; }
 
-    footer {
-      background: var(--sage);
-      color: var(--linen);
-      padding: 28px 0;
-      font-size: 13px;
-    }
-    .foot-flex { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .preview-note { font-size: 11px; opacity: .75; }
+    .step-title { font-size:12px; font-weight:600; color:var(--clay); margin-bottom:10px; }
+    .mod-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .mod-btn { background:transparent; border:1px solid var(--line); padding:9px 15px; border-radius:999px; font-size:13.5px; color:var(--ink); cursor:pointer; font-family:inherit; }
+    .mod-btn.active { background:var(--olive); color:#fff; border-color:var(--olive); }
+
+    .slot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px; }
+    @media (max-width:520px){ .slot-grid{ grid-template-columns:1fr; } }
+    .slot { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px 12px; text-align:left; cursor:pointer; }
+    .slot strong { display:block; font-size:14px; color:var(--olive); }
+    .slot small { font-size:12px; color:var(--muted); }
+    .slot.active { border-color:var(--clay); background:#FFF7F3; box-shadow:inset 0 0 0 1px var(--clay); }
+
+    .reserve-btn { display:inline-block; width:100%; text-align:center; background:var(--clay); color:#fff; text-decoration:none; padding:15px 20px; border-radius:12px; font-weight:600; font-size:15px; }
+
+    /* Editorial Horizontal Rows (Kinfolk style, zero card grid!) */
+    .editorial-list { padding:36px 0 56px; }
+    .ed-row { display:grid; grid-template-columns:90px 1fr 1.3fr; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+    @media (max-width:680px){ .ed-row{ grid-template-columns:1fr; gap:6px; } }
+    .ed-num { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--clay); font-style:italic; }
+    .ed-row strong { font-size:18px; color:var(--olive); font-weight:600; }
+    .ed-row p { font-size:14.5px; color:var(--muted); }
+
+    footer { padding:26px 0 40px; font-size:12.5px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        Personal Pilates Estúdio
-        <span>Parque Marajoara · Santo André</span>
-      </div>
-      <a class="btn-top" href="https://wa.me/5511967500281" target="_blank">WhatsApp (11) 96750-0281</a>
+    <header class="topbar">
+      <b>Personal Pilates Estúdio</b>
+      <a href="https://wa.me/5511967500281" target="_blank">Parque Marajoara · (11) 96750-0281</a>
     </header>
 
     <section class="hero">
+      <div class="kicker">Janeiro 2027 · Parque Marajoara, Santo André</div>
+      <h1>Corpo forte, mente <em>serena</em> e movimento sem dor.</h1>
+      <p>Um estúdio acolhedor na Rua Benedito Montenegro, 316 com turmas reduzidas, acompanhamento individual e avaliação completa por bioimpedância.</p>
+    </section>
+
+    <section class="scheduler">
+      <div class="art-panel">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" stroke="#2C4236" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <path d="M28 84C34 52 54 34 86 36" stroke="#B85D43" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M36 90C46 66 64 52 92 54" stroke="#2C4236" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="86" cy="36" r="5" fill="#B85D43"/>
+        </svg>
+        <blockquote>“Poucas sessões bem guiadas devolvem a leveza que meses sem rotina tiraram.”</blockquote>
+        <span>Rua Benedito Montenegro, 316 · Santo André - SP<br>Aceitamos Wellhub &amp; planos locais</span>
+      </div>
+
       <div>
-        <span class="pill">Vagas de Janeiro · Turmas Reduzidas</span>
-        <h1>Movimento com acompanhamento real para o seu corpo evoluir sem dor.</h1>
-        <p>Aulas de Pilates personalizadas com apoio funcional e avaliação de bioimpedância no Parque Marajoara. Comece o ano com postura, força e rotina constante.</p>
-        <div class="loc">Rua Benedito Montenegro, 316 · Parque Marajoara, Santo André - SP</div>
-      </div>
-
-      <div class="booking-card">
-        <h2>Agende sua Aula Experimental</h2>
-        <p class="hint">Selecione seu objetivo e o melhor período — enviamos os horários livres direto no WhatsApp.</p>
-
-        <span class="label">1. Qual seu foco principal?</span>
-        <div class="chips" id="goals">
-          <button class="chip active" data-val="Pilates Fit & Condicionamento">Pilates Fit</button>
-          <button class="chip" data-val="Alívio de Dores & Postura">Dores &amp; Postura</button>
-          <button class="chip" data-val="Pilates para Gestantes">Gestante</button>
-          <button class="chip" data-val="Funcional + Bioimpedância">Funcional + Bioimpedância</button>
+        <div class="step-title">1. Escolha a modalidade que mais combina com você</div>
+        <div class="mod-tabs" id="mods">
+          <button class="mod-btn active" data-v="Pilates Fit">Pilates Fit</button>
+          <button class="mod-btn" data-v="Pilates Clássico / Postura">Postura &amp; Coluna</button>
+          <button class="mod-btn" data-v="Pilates para Gestantes">Gestante</button>
+          <button class="mod-btn" data-v="Funcional + Bioimpedância">Funcional + Bioimpedância</button>
         </div>
 
-        <span class="label">2. Melhor horário para você?</span>
-        <div class="chips" id="times">
-          <button class="chip active" data-val="Manhã">Manhã</button>
-          <button class="chip" data-val="Tarde">Tarde</button>
-          <button class="chip" data-val="Noite">Noite</button>
-          <button class="chip" data-val="Flexível">Flexível</button>
+        <div class="step-title">2. Em qual janela prefere testar sua aula experimental?</div>
+        <div class="slot-grid" id="slots">
+          <button class="slot active" data-v="Manhã (07h às 11h)"><strong>Manhã</strong><small>07h às 11h</small></button>
+          <button class="slot" data-v="Tarde (14h às 17h)"><strong>Tarde</strong><small>14h às 17h</small></button>
+          <button class="slot" data-v="Noite (18h às 21h)"><strong>Noite</strong><small>18h às 21h</small></button>
         </div>
 
-        <a id="wa-btn" class="cta-wa" href="#" target="_blank">Consultar Horários no WhatsApp</a>
-        <div class="sub-cta">Atendimento direto com a equipe · Aceitamos Wellhub / planos locais</div>
+        <a id="cta" class="reserve-btn" href="#" target="_blank">Ver Vagas de Janeiro no WhatsApp</a>
       </div>
     </section>
 
-    <section class="pillars">
-      <h3>Como funciona no estúdio</h3>
-      <div class="grid-3">
-        <div class="feat">
-          <strong>Avaliação &amp; Bioimpedância</strong>
-          <p>Mapeamento inicial de mobilidade, postura e composição corporal para montar sua série sob medida.</p>
-        </div>
-        <div class="feat">
-          <strong>Modalidades Específicas</strong>
-          <p>Pilates clássico, Pilates fit, cárdio, treinamento funcional e atendimento dedicado para gestantes.</p>
-        </div>
-        <div class="feat">
-          <strong>Acompanhamento Próximo</strong>
-          <p>Turmas reduzidas no Parque Marajoara para corrigir cada movimento com segurança e consistência.</p>
-        </div>
-      </div>
+    <section class="editorial-list">
+      <div class="ed-row"><div class="ed-num">01</div><strong>Bioimpedância &amp; Leitura Corporal</strong><p>Mapeamento inicial de composição, mobilidade e pontos de sobrecarga antes de montar sua série.</p></div>
+      <div class="ed-row"><div class="ed-num">02</div><strong>Ritmo Real de Evolução</strong><p>Turmas reduzidas no Parque Marajoara para corrigir respiração, alinhamento e execução em cada aparelho.</p></div>
+      <div class="ed-row"><div class="ed-num">03</div><strong>Atendimento Humano Direto</strong><p>Sem formulários longos: você escolhe a janela acima e combina seu horário experimental direto no WhatsApp.</p></div>
     </section>
+
+    <footer>
+      <div>Personal Pilates Estúdio · Rua Benedito Montenegro, 316 · Santo André</div>
+      <div>Prévia exclusiva · Atlas Technologies (Gabriel Henrique)</div>
+    </footer>
   </div>
 
-  <footer>
-    <div class="wrap foot-flex">
-      <div><strong>Personal Pilates Estúdio</strong> · Rua Benedito Montenegro, 316 · Santo André - SP</div>
-      <div class="preview-note">Protótipo demonstrativo · Criado por Atlas Technologies (Gabriel Henrique)</div>
-    </div>
-  </footer>
-
   <script>
-    let goal = "Pilates Fit & Condicionamento";
-    let period = "Manhã";
-    function updateLink() {
-      const msg = `Olá! Vi a página do Personal Pilates Estúdio e gostaria de agendar uma aula experimental em Janeiro.\n\n• Objetivo: ${goal}\n• Período: ${period}`;
-      document.getElementById("wa-btn").href = "https://wa.me/5511967500281?text=" + encodeURIComponent(msg);
+    let mod = "Pilates Fit", slot = "Manhã (07h às 11h)";
+    function sync() {
+      const msg = `Olá! Vi a página do Personal Pilates Estúdio e quero consultar uma aula experimental em Janeiro.\n• Modalidade: ${mod}\n• Janela: ${slot}`;
+      document.getElementById("cta").href = "https://wa.me/5511967500281?text=" + encodeURIComponent(msg);
     }
-    document.getElementById("goals").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      document.querySelectorAll("#goals .chip").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); goal = b.dataset.val; updateLink();
+    document.getElementById("mods").addEventListener("click", (e) => {
+      const b = e.target.closest(".mod-btn"); if (!b) return;
+      document.querySelectorAll(".mod-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); mod = b.dataset.v; sync();
     });
-    document.getElementById("times").addEventListener("click", (e) => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      document.querySelectorAll("#times .chip").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); period = b.dataset.val; updateLink();
+    document.getElementById("slots").addEventListener("click", (e) => {
+      const b = e.target.closest(".slot"); if (!b) return;
+      document.querySelectorAll(".slot").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); slot = b.dataset.v; sync();
     });
-    updateLink();
+    sync();
   </script>
 </body>
 </html>
